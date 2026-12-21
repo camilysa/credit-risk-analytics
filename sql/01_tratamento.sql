@@ -14,5 +14,9 @@ SELECT
         ELSE 'Outros'
     END AS escolaridade,
     "PAY_0"     AS status_pagamento_recente,
+    "PAY_2"     AS atraso_2,
+    "PAY_3"     AS atraso_3,
+    "BILL_AMT1" AS fatura_recente,
+    "PAY_AMT1"  AS pagamento_recente,
     "default.payment.next.month" AS inadimplente
 FROM raw.credit_card_clients;
