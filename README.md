@@ -6,18 +6,10 @@ Projeto end-to-end: ingestão de dados em PostgreSQL, tratamento em SQL,
 modelo de previsão de inadimplência em Python e dashboard no Power BI.
 
 ## Dataset
-Default of Credit Card Clients (UCI/Kaggle). Baixe o CSV e coloque em `data/`.
-
-# Sistema de Análise de Risco de Crédito
-
-Projeto end-to-end: ingestão de dados em PostgreSQL, tratamento em SQL, modelo de previsão de inadimplência em Python e dashboard no Power BI.
-
-## Dataset
-[Default of Credit Card Clients](https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset) (UCI/Kaggle): 30.000 clientes de cartão de crédito em Taiwan, 2005. Baixe o CSV e coloque em `data/`.
+Usei a base: [Default of Credit Card Clients](https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset) (UCI/Kaggle): 30.000 clientes de cartão de crédito em Taiwan, 2005. Baixe o CSV e coloque em `data/`.
 
 ## Principais resultados
-
-Taxa geral de inadimplência: **22,12%**.
+De cada 100 clientes, cerca de 22 ficaram inadimplentes. O que mais chamou atenção foi o atraso:
 
 | Atraso no mês mais recente | Clientes | Inadimplência |
 |---|---:|---:|
@@ -46,7 +38,7 @@ Taxa geral de inadimplência: **22,12%**.
 | Pós-graduação | 10.585 | 19,23% |
 | Outros | 468 | 7,05% |
 
-De cada 100 clientes, cerca de 22 ficaram inadimplentes e o que mais chamou atenção foi o atraso. Quem tem limite maior também atrasa menos: a taxa vai de 31,79% (até 50 mil) para 13,98% (acima de 240 mil). Por escolaridade, ela cai do ensino médio (25,16%) para a pós-graduação (19,23%). Já a idade faz pouca diferença.
+Quem tem limite maior também é menos inadimplente: a taxa vai de 31,79% (até 50 mil) para 13,98% (acima de 240 mil). Por escolaridade, ela cai do ensino médio (25,16%) para a pós-graduação (19,23%). Já a idade faz pouca diferença.
 
 ## O modelo
 
@@ -71,8 +63,6 @@ O que mais pesou para o modelo foi o histórico de atrasos.
 7. Rode `sql/01_tratamento.sql` e `sql/02_analise.sql`
 8. Rode o notebook `02_modelo.ipynb`
 
-## Status
-Em desenvolvimento.
 
 
 
