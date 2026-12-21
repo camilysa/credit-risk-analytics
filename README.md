@@ -56,11 +56,9 @@ Nos 6 mil clientes separados para o teste, ela encontrou **6 em cada 10 inadimpl
 
 O que mais pesou para o modelo foi o histórico de atrasos.
 
+## Dashboard
 
-- `sql/00_criar_schemas.sql`: cria os schemas `raw` e `analytics`
-- `01_exploracao.ipynb`: carrega o CSV no PostgreSQL
-- `sql/01_tratamento.sql`: view com dados padronizados
-- `sql/02_analise.sql`: perguntas de negócio
+![Dashboard de risco de crédito](dashboard.png)
 
 ## Como rodar
 
