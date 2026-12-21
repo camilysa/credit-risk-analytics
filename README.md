@@ -1,5 +1,7 @@
 # Sistema de Análise de Risco de Crédito
 
+Neste projeto eu quis responder: **dá para prever quem não vai pagar a fatura do cartão no mês seguinte?**
+
 Projeto end-to-end: ingestão de dados em PostgreSQL, tratamento em SQL,
 modelo de previsão de inadimplência em Python e dashboard no Power BI.
 
@@ -44,21 +46,35 @@ Taxa geral de inadimplência: **22,12%**.
 | Pós-graduação | 10.585 | 19,23% |
 | Outros | 468 | 7,05% |
 
-O atraso recente está fortemente associado à inadimplência, e limites maiores aparecem com taxas menores. A variação por idade é pequena. Entre os três níveis de escolaridade identificados, a inadimplência diminui conforme a escolaridade aumenta. "Outros" reúne poucos clientes e códigos não documentados. 
+De cada 100 clientes, cerca de 22 ficaram inadimplentes e o que mais chamou atenção foi o atraso. Quem tem limite maior também atrasa menos: a taxa vai de 31,79% (até 50 mil) para 13,98% (acima de 240 mil). Por escolaridade, ela cai do ensino médio (25,16%) para a pós-graduação (19,23%). Já a idade faz pouca diferença.
 
-## Estrutura
+## O modelo
+
+Comecei com uma regressão logística e depois testei uma Random Forest, que se saiu melhor (ROC AUC de 0,776 contra 0,726 na validação cruzada).
+
+Nos 6 mil clientes separados para o teste, ela encontrou **6 em cada 10 inadimplentes**. Em compensação, quando dá um alerta, acerta menos da metade das vezes (46%). O ROC AUC ficou em 0,771.
+
+O que mais pesou para o modelo foi o histórico de atrasos.
+
+
 - `sql/00_criar_schemas.sql`: cria os schemas `raw` e `analytics`
 - `01_exploracao.ipynb`: carrega o CSV no PostgreSQL
 - `sql/01_tratamento.sql`: view com dados padronizados
 - `sql/02_analise.sql`: perguntas de negócio
 
 ## Como rodar
-1. `python -m venv venv` e ativar
-2. `pip install -r requirements.txt`
-3. Copiar `.env.example` para `.env` e preencher
-4. Rodar `sql/00_criar_schemas.sql` no banco
-5. Baixar o CSV para `data/` e rodar o notebook `01_exploracao.ipynb`
-6. Rodar `sql/01_tratamento.sql` e depois `sql/02_analise.sql`
+
+1. Crie e ative o ambiente: `python -m venv venv`
+2. Instale as dependências: `pip install -r requirements.txt`
+3. Copie `.env.example` para `.env` e preencha com os dados do seu banco
+4. Baixe o CSV e coloque em `data/`
+5. Rode `sql/00_criar_schemas.sql`
+6. Rode o notebook `01_exploracao.ipynb`
+7. Rode `sql/01_tratamento.sql` e `sql/02_analise.sql`
+8. Rode o notebook `02_modelo.ipynb`
 
 ## Status
 Em desenvolvimento.
+
+
+
